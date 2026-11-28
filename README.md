@@ -4,8 +4,8 @@
 
 The English payment step offers international cards (selected by default) and
 OnePay domestic QR. The QR option explains that a Vietnamese bank account is
-required. Vietnamese keeps QR as its payment method; German keeps international
-cards. The selected method is used for both the booking and OnePay requests and
+required. German offers the same two methods as English, since some German guests live in
+Vietnam with a local bank account. Vietnamese keeps QR as its payment method. The selected method is used for both the booking and OnePay requests and
 is restored after returning from OnePay, including failed-payment retries.
 
 ## Guest gender

@@ -1340,9 +1340,9 @@
           payment_method: "Zahlungsmethode",
           zero_extra_fees: "Keine Extragebühren",
           card_processing_fee: "Kartengebühr (3,6%)",
-          onepay_domestic: "OnePay · Inland ATM / QR",
+          onepay_domestic: "OnePay · Inländischer QR-Code",
           onepay_international: "OnePay · Internationale Karten",
-          onepay_domestic_desc: "Zahlung über lokale Bank-Apps, ATM-Karten oder QR. Keine Extragebühren.",
+          onepay_domestic_desc: "Zahlung per QR-Code über vietnamesische Bank-Apps. Keine Extragebühren.",
           onepay_domestic_requirement: "Für die Zahlung per QR-Code benötigen Sie ein vietnamesisches Bankkonto.",
           onepay_intl_desc: "Zahlung über Visa, Mastercard, JCB, Amex. Gesichert durch OnePay.",
           stripe_desc: "Sichere Kartenzahlung in USD. 3,6% Gebühr werden automatisch hinzugefügt.",
@@ -2392,7 +2392,8 @@
           const routeStep = route?.step;
           const flowStep = STEPS.includes(routeStep) ? routeStep : "config";
           const lang = route?.lang || getInitialLang();
-          const availablePaymentMethods = lang === "en"
+          // English and German guests may live in Vietnam with a local bank account, so they get both.
+          const availablePaymentMethods = lang === "en" || lang === "de"
             ? ["onepay_intl", "onepay_domestic"]
             : [lang === "vn" ? "onepay_domestic" : "onepay_intl"];
           const [selectedPaymentMethod, setSelectedPaymentMethod] = useState(() => savedState?.paymentMethod || null);
