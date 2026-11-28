@@ -679,7 +679,7 @@
         try {
           const path = new URL(value, window.location.origin).pathname;
           const normalizedPath = `/${path.replace(/^\/+|\/+$/g, "")}/`;
-          return ["/booking/", "/vi/dat-cho/", "/de/booking-flow/"].includes(normalizedPath)
+          return ["/booking/", "/vi/dat-cho/", "/de/buchung/"].includes(normalizedPath)
             ? normalizedPath
             : "";
         } catch (error) {
@@ -690,7 +690,7 @@
       const getDefaultBookingReturnPath = (lang) => {
         const normalizedLang = normalizeLang(lang);
         if (normalizedLang === "vn") return "/vi/dat-cho/";
-        if (normalizedLang === "de") return "/de/booking-flow/";
+        if (normalizedLang === "de") return "/de/buchung/";
         return "/booking/";
       };
 
@@ -1023,7 +1023,7 @@
           safety_guideline_1: "Based on established fasting safety guidelines, the condition you have indicated is considered a situation where fasting should only be undertaken, if at all, under close specialist supervision in a clinical setting.",
           safety_guideline_2: "Our fasting retreats are designed for preventive and restorative purposes and cannot provide the level of continuous monitoring required in this case.",
           safety_guideline_3: "Out of responsibility for your safety and well-being, we are therefore unfortunately unable to offer participation in this retreat at this time. If you wish, you are very welcome to contact Vietnam Detox so we can share information about alternative, gentler lifestyle and nutrition programs that may be more appropriate for you right now.",
-          contact_email: "hello@vietnamdetox.com",
+          contact_email: "info@vietnamdetox.com",
           contact_vd: "Contact Vietnam Detox",
           return_overview: "Return to retreat overview",
           read_more: "Read more",
@@ -1228,7 +1228,7 @@
           safety_guideline_1: "Dựa trên các hướng dẫn an toàn nhịn ăn, tình trạng bạn vừa cung cấp được xem là trường hợp chỉ nên nhịn ăn (nếu có) dưới sự theo dõi chặt chẽ của chuyên gia tại cơ sở y tế.",
           safety_guideline_2: "Các khóa thanh lọc của chúng tôi được thiết kế cho mục đích phòng ngừa và phục hồi, do đó không thể cung cấp mức độ theo dõi liên tục như yêu cầu trong trường hợp này.",
           safety_guideline_3: "Vì trách nhiệm với sự an toàn và sức khỏe của bạn, chúng tôi rất tiếc không thể tiếp nhận bạn tham gia khóa thanh lọc lần này. Vui lòng liên hệ với Vietnam Detox để chúng tôi chia sẻ các lựa chọn lối sống và chương trình dinh dưỡng nhẹ nhàng, phù hợp hơn với bạn vào lúc này.",
-          contact_email: "hello@vietnamdetox.com",
+          contact_email: "info@vietnamdetox.com",
           contact_vd: "Liên hệ Vietnam Detox",
           return_overview: "Trở lại trang tổng quan",
           read_more: "Xem thêm",
@@ -1433,7 +1433,7 @@
           safety_guideline_1: "Basierend auf den etablierten Sicherheitsrichtlinien für das Fasten gilt die von Ihnen angegebene Bedingung als eine Situation, in der das Fasten – wenn überhaupt – nur unter engmaschiger fachärztlicher Aufsicht in einer klinischen Einrichtung durchgeführt werden sollte.",
           safety_guideline_2: "Unsere Fasten-Retreats sind für präventive und regenerative Zwecke konzipiert und können die in diesem Fall erforderliche kontinuierliche Überwachung nicht leisten.",
           safety_guideline_3: "Aus Verantwortung für Ihre Sicherheit und Ihr Wohlbefinden können wir Ihnen daher zu diesem Zeitpunkt leider keine Teilnahme an diesem Retreat anbieten. Wenn Sie möchten, können Sie sich gerne an Vietnam Detox wenden, damit wir Informationen über alternative, sanftere Lebensstil- und Ernährungsprogramme teilen können, die im Moment besser für Sie geeignet sein könnten.",
-          contact_email: "hello@vietnamdetox.com",
+          contact_email: "info@vietnamdetox.com",
           contact_vd: "Vietnam Detox kontaktieren",
           return_overview: "Zurück zur Retreat-Übersicht",
           read_more: "Weiterlesen",
@@ -3893,7 +3893,7 @@
                   </div>
                   <div className="flex flex-wrap gap-3">
                     <a
-                      href={`mailto:${t("contact_email") || "hello@vietnamdetox.com"}`}
+                      href={`mailto:${t("contact_email") || "info@vietnamdetox.com"}`}
                       className="vdx-action-button inline-flex items-center justify-center px-4 py-2 rounded-full border border-stone-200 text-sm font-semibold text-stone-700 hover:border-emerald-200"
                     >
                       {t("contact_vd") || "Contact Vietnam Detox"}
