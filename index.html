@@ -530,11 +530,6 @@
         transform: none !important;
       }
 
-      #booking-app-wrapper #payment-actions {
-        border: 1px solid rgba(30, 61, 32, 0.09);
-        background: rgba(245, 232, 208, 0.32) !important;
-      }
-
       #booking-app-wrapper .font-mono {
         color: var(--vdx-forest) !important;
         font-family: var(--vdx-sans) !important;
@@ -646,31 +641,34 @@
          Deposit panel (Screen A, client brief 12 Dec 2026): price and pay
          button, with the policy and discovery-call links beside it.
          --------------------------------------------------------------- */
+      /* Same grid as the payment-method cards above (two equal columns, 20px gap) and the
+         same card shape, so both rows share their outer edges and the centre gap. */
       #booking-app-wrapper .vdx-deposit-panel {
         display: grid;
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-        gap: 16px;
-        padding: 16px;
-        background: #fff;
-        border: 1px solid var(--vdx-warm);
-        border-radius: 14px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 20px;
+        align-items: stretch;
+      }
+      #booking-app-wrapper .vdx-deposit-price,
+      #booking-app-wrapper .vdx-deposit-help {
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        border: 1px solid var(--vdx-border);
+        border-radius: 8px;
       }
       #booking-app-wrapper .vdx-deposit-price {
-        padding: 18px 20px;
-        background: var(--vdx-ivory);
-        border: 1px solid var(--vdx-warm);
-        border-radius: 12px;
+        background: var(--vdx-white);
       }
       #booking-app-wrapper .vdx-deposit-title,
       #booking-app-wrapper .vdx-deposit-help-title {
-        margin: 0 0 8px;
+        margin: 0 0 10px;
         color: var(--vdx-forest) !important;
         font-family: var(--vdx-display) !important;
+        font-size: 26px;
         font-weight: 600;
         line-height: 1.15;
       }
-      #booking-app-wrapper .vdx-deposit-title { font-size: 26px; }
-      #booking-app-wrapper .vdx-deposit-help-title { font-size: 22px; }
       #booking-app-wrapper .vdx-deposit-rows { margin: 0 0 14px; }
       #booking-app-wrapper .vdx-deposit-rows > div {
         display: flex;
@@ -724,9 +722,12 @@
         background: var(--vdx-gold);
       }
       #booking-app-wrapper .vdx-deposit-help {
-        padding: 18px;
         background: var(--vdx-panna);
-        border-radius: 12px;
+      }
+      /* Side by side, the help buttons sit at the bottom, level with the pay button, and the
+         note ends with the last bullet. Stacked on phones this adds no space. */
+      #booking-app-wrapper .vdx-deposit-help a.vdx-help-link:first-of-type {
+        margin-top: auto;
       }
       #booking-app-wrapper .vdx-deposit-help-text {
         margin: 0 0 14px;
@@ -765,11 +766,14 @@
       @media (max-width: 767px) {
         #booking-app-wrapper .vdx-deposit-panel {
           grid-template-columns: minmax(0, 1fr);
-          padding: 12px;
         }
         #booking-app-wrapper .vdx-deposit-price,
         #booking-app-wrapper .vdx-deposit-help {
-          padding: 16px;
+          padding: 18px 16px;
+        }
+        #booking-app-wrapper .vdx-deposit-title,
+        #booking-app-wrapper .vdx-deposit-help-title {
+          font-size: 24px;
         }
       }
 
