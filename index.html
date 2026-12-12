@@ -641,6 +641,359 @@
       #booking-app-wrapper .vdx-date-arrow:focus-visible svg {
         stroke: #fff !important;
       }
+
+      /* ---------------------------------------------------------------
+         Deposit panel (Screen A, client brief 12 Dec 2026): price and pay
+         button, with the policy and discovery-call links beside it.
+         --------------------------------------------------------------- */
+      #booking-app-wrapper .vdx-deposit-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 16px;
+        padding: 16px;
+        background: #fff;
+        border: 1px solid var(--vdx-warm);
+        border-radius: 14px;
+      }
+      #booking-app-wrapper .vdx-deposit-price {
+        padding: 18px 20px;
+        background: var(--vdx-ivory);
+        border: 1px solid var(--vdx-warm);
+        border-radius: 12px;
+      }
+      #booking-app-wrapper .vdx-deposit-title,
+      #booking-app-wrapper .vdx-deposit-help-title {
+        margin: 0 0 8px;
+        color: var(--vdx-forest) !important;
+        font-family: var(--vdx-display) !important;
+        font-weight: 600;
+        line-height: 1.15;
+      }
+      #booking-app-wrapper .vdx-deposit-title { font-size: 26px; }
+      #booking-app-wrapper .vdx-deposit-help-title { font-size: 22px; }
+      #booking-app-wrapper .vdx-deposit-rows { margin: 0 0 14px; }
+      #booking-app-wrapper .vdx-deposit-rows > div {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding: 6px 0;
+        border-bottom: 1px dashed var(--vdx-warm);
+        font-size: 14px;
+      }
+      #booking-app-wrapper .vdx-deposit-rows dt { color: var(--vdx-body); }
+      #booking-app-wrapper .vdx-deposit-rows dd {
+        margin: 0;
+        color: var(--vdx-forest);
+        font-weight: 500;
+        text-align: right;
+      }
+      #booking-app-wrapper .vdx-deposit-rows > .vdx-deposit-today {
+        padding-top: 10px;
+        border-bottom: 0;
+        color: var(--vdx-forest);
+        font-size: 16px;
+        font-weight: 600;
+      }
+      #booking-app-wrapper .vdx-deposit-rows > .vdx-deposit-today dt,
+      #booking-app-wrapper .vdx-deposit-rows > .vdx-deposit-today dd {
+        color: var(--vdx-forest);
+        font-weight: 600;
+      }
+      #booking-app-wrapper .vdx-deposit-reassure {
+        margin: 12px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      #booking-app-wrapper .vdx-deposit-reassure li {
+        position: relative;
+        margin-top: 8px;
+        padding-left: 16px;
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--vdx-body);
+      }
+      #booking-app-wrapper .vdx-deposit-reassure li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 7px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--vdx-gold);
+      }
+      #booking-app-wrapper .vdx-deposit-help {
+        padding: 18px;
+        background: var(--vdx-panna);
+        border-radius: 12px;
+      }
+      #booking-app-wrapper .vdx-deposit-help-text {
+        margin: 0 0 14px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--vdx-body);
+      }
+      #booking-app-wrapper a.vdx-help-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        margin-bottom: 10px;
+        padding: 10px 16px;
+        background: #fff;
+        border: 1.5px solid var(--vdx-forest);
+        color: var(--vdx-forest) !important;
+        font-weight: 600;
+        font-size: 15px;
+        line-height: 1.3;
+        text-align: center;
+        text-decoration: none !important;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+      #booking-app-wrapper a.vdx-help-link:hover,
+      #booking-app-wrapper a.vdx-help-link:focus-visible {
+        background: var(--vdx-forest);
+        color: #fff !important;
+      }
+      #booking-app-wrapper .vdx-deposit-help-note {
+        margin: 4px 0 0;
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--vdx-muted);
+      }
+      @media (max-width: 767px) {
+        #booking-app-wrapper .vdx-deposit-panel {
+          grid-template-columns: minmax(0, 1fr);
+          padding: 12px;
+        }
+        #booking-app-wrapper .vdx-deposit-price,
+        #booking-app-wrapper .vdx-deposit-help {
+          padding: 16px;
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         Follow-up pop-ups 1 / 4A / 4B (portal on <body>, outside the
+         wrapper). Same design as kendocustom css/registration-popups.css.
+         --------------------------------------------------------------- */
+      .vdx-fu-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: rgba(30, 61, 32, 0.55);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        font-family: var(--vdx-sans);
+        animation: vdx-fu-fade 0.2s ease-out;
+      }
+      html.vdx-fu-open,
+      html.vdx-fu-open body { overflow: hidden; }
+      .vdx-fu-overlay *,
+      .vdx-fu-overlay *::before,
+      .vdx-fu-overlay *::after { box-sizing: border-box; }
+      .vdx-fu-overlay .vdx-fu-modal {
+        position: relative;
+        width: 100%;
+        max-width: 446px;
+        margin: auto;
+        background: var(--vdx-ivory);
+        border-radius: 18px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+        overflow: hidden;
+        color: #3a3a36;
+        text-align: left;
+      }
+      .vdx-fu-overlay .vdx-fu-band {
+        height: 6px;
+        background: linear-gradient(90deg, var(--vdx-flame), var(--vdx-ember), var(--vdx-gold));
+      }
+      .vdx-fu-overlay .vdx-fu-x {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 32px;
+        height: 32px;
+        min-height: 0;
+        padding: 0;
+        border-radius: 50%;
+        border: 1px solid var(--vdx-warm);
+        background: #fff;
+        color: var(--vdx-muted);
+        font: 400 20px/1 var(--vdx-sans);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: none;
+      }
+      .vdx-fu-overlay .vdx-fu-x:hover {
+        color: var(--vdx-forest);
+        border-color: var(--vdx-forest);
+        background: #fff;
+      }
+      .vdx-fu-overlay .vdx-fu-body { padding: 20px 26px 24px; }
+      .vdx-fu-overlay .vdx-fu-logo {
+        display: block;
+        width: auto;
+        height: 50px;
+        margin: 0 auto 10px;
+      }
+      .vdx-fu-overlay .vdx-fu-eyebrow {
+        margin: 0;
+        text-align: center;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--vdx-ember);
+        font-weight: 600;
+        line-height: 1.5;
+      }
+      .vdx-fu-overlay .vdx-fu-title {
+        margin: 4px 0 10px;
+        padding: 0;
+        text-align: center;
+        font-family: var(--vdx-display);
+        font-weight: 600;
+        font-size: 27px;
+        line-height: 1.15;
+        color: var(--vdx-forest);
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      .vdx-fu-overlay .vdx-fu-text {
+        margin: 0 0 14px;
+        text-align: center;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #3a3a36;
+      }
+      .vdx-fu-overlay .vdx-fu-step {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin-bottom: 10px;
+        padding: 12px 14px;
+        background: #fff;
+        border: 1px solid var(--vdx-warm);
+        border-radius: 12px;
+      }
+      .vdx-fu-overlay .vdx-fu-step.is-locked { background: #fbf6ec; }
+      .vdx-fu-overlay .vdx-fu-num {
+        flex: 0 0 26px;
+        height: 26px;
+        margin-top: 1px;
+        border-radius: 50%;
+        background: var(--vdx-ember);
+        color: #fff;
+        font-weight: 600;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .vdx-fu-overlay .is-locked .vdx-fu-num { background: var(--vdx-warm); color: var(--vdx-forest); }
+      .vdx-fu-overlay .is-done .vdx-fu-num { background: var(--vdx-forest); }
+      .vdx-fu-overlay .vdx-fu-st {
+        margin: 0;
+        font-weight: 600;
+        color: var(--vdx-forest);
+        font-size: 14px;
+        line-height: 1.35;
+      }
+      .vdx-fu-overlay .vdx-fu-sd {
+        margin: 2px 0 10px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--vdx-muted);
+      }
+      .vdx-fu-overlay .vdx-fu-sd--last { margin-bottom: 0; }
+      .vdx-fu-overlay .vdx-fu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        margin: 0;
+        padding: 10px 20px;
+        border: 1.5px solid var(--vdx-ember);
+        border-radius: 999px;
+        background: var(--vdx-ember);
+        color: #fff;
+        font: 600 14px/1.25 var(--vdx-sans);
+        letter-spacing: 0;
+        text-transform: none;
+        text-decoration: none;
+        text-align: center;
+        cursor: pointer;
+        box-shadow: none;
+        white-space: normal;
+      }
+      .vdx-fu-overlay .vdx-fu-btn:hover,
+      .vdx-fu-overlay .vdx-fu-btn:focus-visible {
+        background: var(--vdx-flame);
+        border-color: var(--vdx-flame);
+        color: #fff;
+      }
+      .vdx-fu-overlay .vdx-fu-btn--ghost {
+        background: #fff;
+        color: var(--vdx-forest);
+        border-color: var(--vdx-forest);
+      }
+      .vdx-fu-overlay .vdx-fu-btn--ghost:hover,
+      .vdx-fu-overlay .vdx-fu-btn--ghost:focus-visible {
+        background: var(--vdx-forest);
+        border-color: var(--vdx-forest);
+        color: #fff;
+      }
+      .vdx-fu-overlay .vdx-fu-btn--off,
+      .vdx-fu-overlay .vdx-fu-btn--off:hover {
+        background: var(--vdx-warm);
+        border-color: var(--vdx-warm);
+        color: #8a7a5c;
+        cursor: default;
+      }
+      .vdx-fu-overlay *:focus-visible {
+        outline: 2px solid var(--vdx-ember);
+        outline-offset: 2px;
+      }
+      .vdx-fu-overlay .vdx-fu-deadline {
+        margin: 14px 0 10px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: var(--vdx-panna);
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--vdx-forest);
+      }
+      .vdx-fu-overlay .vdx-fu-deadline b { color: var(--vdx-flame); font-weight: 600; }
+      .vdx-fu-overlay .vdx-fu-local {
+        display: block;
+        font-size: 12px;
+        color: var(--vdx-muted);
+      }
+      .vdx-fu-overlay .vdx-fu-small {
+        margin: 0 0 12px;
+        text-align: center;
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--vdx-muted);
+      }
+      .vdx-fu-overlay .vdx-fu-small:last-child { margin-bottom: 0; }
+      .vdx-fu-overlay .vdx-fu-row { display: flex; gap: 10px; }
+      .vdx-fu-overlay .vdx-fu-row .vdx-fu-btn { flex: 1 1 0; }
+      @media (max-width: 420px) {
+        .vdx-fu-overlay { padding: 12px; align-items: flex-start; }
+        .vdx-fu-overlay .vdx-fu-body { padding: 18px 18px 20px; }
+        .vdx-fu-overlay .vdx-fu-title { font-size: 24px; padding: 0 22px; }
+        .vdx-fu-overlay .vdx-fu-row { flex-direction: column; }
+      }
+      @keyframes vdx-fu-fade { from { opacity: 0; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .vdx-fu-overlay { animation: none; } }
     </style>
   </head>
   <body class="bg-brand-ivory">
@@ -1006,6 +1359,56 @@
           due_today: "Due today",
           deposit_received_msg: "Deposit received.",
           refund_note: "100% refund if participation is declined after the health review.",
+          // Deposit panel (Screen A) and follow-up pop-ups 1 / 4A / 4B: client brief, 12 Dec 2026.
+          deposit_panel_title: "Reserve your place",
+          deposit_panel_retreat: "Retreat",
+          deposit_panel_dates: "Dates",
+          deposit_panel_total: "Total price",
+          deposit_panel_balance: "Balance, paid later",
+          deposit_panel_today: "Deposit today (30%)",
+          pay_my_deposit: "Pay my deposit",
+          deposit_reassure_1: "Your deposit is part of your retreat price. It is not an extra fee.",
+          deposit_reassure_2: "If our preparation call shows that this retreat is not suitable for your health, we refund your deposit in full.",
+          know_more_title: "Would you like to know more first?",
+          know_more_text: "We understand that this is an important decision. Take your time and choose what feels right for you.",
+          read_policy: "Read our cancellation and refund policy",
+          book_discovery: "Book a free discovery call",
+          discovery_note: "The discovery call is a relaxed conversation with our team. It is free and without obligation.",
+          opens_new_tab: "(opens in a new tab)",
+          fu_deposit_eyebrow: "Deposit received",
+          fu_thank_you: "Thank you, {{name}}",
+          fu_thank_you_plain: "Thank you",
+          fu_received_text: "We have received your deposit of {{amount}} for {{retreat}}, {{dates}}. Two short steps complete your registration.",
+          fu_step1_title: "Complete your health questionnaire",
+          fu_step1_text: "Your answers help us prepare a safe retreat for you. It ends with three short agreements and your digital signature.",
+          fu_step1_button: "Start the questionnaire",
+          fu_step1_done: "Your health questionnaire is complete and signed.",
+          fu_step2_title: "Book your retreat preparation call",
+          fu_step2_text: "Choose a time to speak with us. This step opens once your questionnaire is complete.",
+          fu_step2_open: "This is the last step. Please choose a time that suits you.",
+          fu_step2_locked: "Opens after step 1",
+          fu_step2_button: "Book my preparation call",
+          fu_deadline_both: "Please complete both steps by",
+          fu_deadline_generic: "Please complete both steps within 24 hours.",
+          fu_sent_email: "We have also sent these details to your email.",
+          fu_other_guest: "{{name}} receives their own personal links by email.",
+          fu_your_time: "Your time",
+          fu_vietnam_time: "Vietnam time",
+          fu_at: "at",
+          fu_close: "Close",
+          fu_later_eyebrow: "Just a moment",
+          fu_later_title: "Not the right moment? No problem.",
+          fu_later_text: "It looks like now may not be the best time to complete your registration.",
+          fu_later_deadline: "Please complete your health questionnaire and book your retreat preparation call by",
+          fu_later_small: "You will find both links in the email we have sent you.",
+          fu_continue_now: "Continue now",
+          fu_do_it_later: "I will do it later",
+          fu_later_call_eyebrow: "Almost there",
+          fu_later_call_title: "Your call can wait a little",
+          fu_later_call_text: "Thank you, your health questionnaire is complete and signed. Only your retreat preparation call is still open.",
+          fu_book_call_by: "Please book your call by",
+          fu_later_call_small: "You will find the booking link in your email.",
+          fu_book_my_call: "Book my call",
           something_went_wrong: "Something went wrong",
           error_desc: "We encountered an error while processing your booking. Please refresh the page.",
           refresh_page: "Refresh page",
@@ -1211,6 +1614,56 @@
           due_today: "Thanh toán hôm nay",
           deposit_received_msg: "Đã nhận tiền cọc.",
           refund_note: "Hoàn tiền 100% nếu bạn không được khuyên tham gia sau khi kiểm tra sức khỏe.",
+          // Deposit panel and follow-up pop-ups: draft wording until the client sends approved texts.
+          deposit_panel_title: "Giữ chỗ của bạn",
+          deposit_panel_retreat: "Kỳ nghỉ dưỡng",
+          deposit_panel_dates: "Thời gian",
+          deposit_panel_total: "Tổng chi phí",
+          deposit_panel_balance: "Số còn lại, thanh toán sau",
+          deposit_panel_today: "Đặt cọc hôm nay (30%)",
+          pay_my_deposit: "Thanh toán tiền cọc",
+          deposit_reassure_1: "Tiền cọc là một phần của chi phí kỳ nghỉ dưỡng, không phải khoản phí thêm.",
+          deposit_reassure_2: "Nếu cuộc gọi chuẩn bị cho thấy kỳ nghỉ dưỡng này không phù hợp với sức khỏe của bạn, chúng tôi hoàn lại toàn bộ tiền cọc.",
+          know_more_title: "Bạn muốn tìm hiểu thêm trước?",
+          know_more_text: "Chúng tôi hiểu đây là một quyết định quan trọng. Hãy dành thời gian và chọn điều phù hợp nhất với bạn.",
+          read_policy: "Đọc chính sách hủy và hoàn tiền",
+          book_discovery: "Đặt cuộc gọi tìm hiểu miễn phí",
+          discovery_note: "Cuộc gọi tìm hiểu là một buổi trò chuyện thoải mái với đội ngũ của chúng tôi, miễn phí và không ràng buộc.",
+          opens_new_tab: "(mở trong thẻ mới)",
+          fu_deposit_eyebrow: "Đã nhận tiền cọc",
+          fu_thank_you: "Cảm ơn {{name}}",
+          fu_thank_you_plain: "Cảm ơn bạn",
+          fu_received_text: "Chúng tôi đã nhận tiền cọc {{amount}} cho {{retreat}}, {{dates}}. Chỉ còn hai bước ngắn để hoàn tất đăng ký.",
+          fu_step1_title: "Hoàn thành bảng câu hỏi sức khỏe",
+          fu_step1_text: "Câu trả lời của bạn giúp chúng tôi chuẩn bị một kỳ nghỉ dưỡng an toàn. Cuối bảng câu hỏi có ba xác nhận đồng ý ngắn và chữ ký điện tử của bạn.",
+          fu_step1_button: "Bắt đầu bảng câu hỏi",
+          fu_step1_done: "Bảng câu hỏi sức khỏe đã hoàn thành và được ký.",
+          fu_step2_title: "Đặt lịch cuộc gọi chuẩn bị",
+          fu_step2_text: "Chọn thời gian để trò chuyện với chúng tôi. Bước này mở sau khi bạn hoàn thành bảng câu hỏi.",
+          fu_step2_open: "Đây là bước cuối cùng. Vui lòng chọn thời gian phù hợp với bạn.",
+          fu_step2_locked: "Mở sau bước 1",
+          fu_step2_button: "Đặt lịch cuộc gọi chuẩn bị",
+          fu_deadline_both: "Vui lòng hoàn thành cả hai bước trước",
+          fu_deadline_generic: "Vui lòng hoàn thành cả hai bước trong vòng 24 giờ.",
+          fu_sent_email: "Chúng tôi cũng đã gửi các thông tin này đến email của bạn.",
+          fu_other_guest: "{{name}} sẽ nhận đường dẫn cá nhân riêng qua email.",
+          fu_your_time: "Giờ của bạn",
+          fu_vietnam_time: "giờ Việt Nam",
+          fu_at: "lúc",
+          fu_close: "Đóng",
+          fu_later_eyebrow: "Chờ một chút",
+          fu_later_title: "Chưa phải lúc thích hợp? Không sao cả.",
+          fu_later_text: "Có vẻ lúc này chưa phải thời điểm tốt nhất để hoàn tất đăng ký.",
+          fu_later_deadline: "Vui lòng hoàn thành bảng câu hỏi sức khỏe và đặt lịch cuộc gọi chuẩn bị trước",
+          fu_later_small: "Bạn sẽ tìm thấy cả hai đường dẫn trong email chúng tôi đã gửi.",
+          fu_continue_now: "Tiếp tục ngay",
+          fu_do_it_later: "Tôi sẽ làm sau",
+          fu_later_call_eyebrow: "Sắp hoàn tất",
+          fu_later_call_title: "Cuộc gọi có thể đợi thêm một chút",
+          fu_later_call_text: "Cảm ơn bạn, bảng câu hỏi sức khỏe đã hoàn thành và được ký. Chỉ còn cuộc gọi chuẩn bị trước kỳ nghỉ dưỡng.",
+          fu_book_call_by: "Vui lòng đặt lịch cuộc gọi trước",
+          fu_later_call_small: "Bạn sẽ tìm thấy đường dẫn đặt lịch trong email của mình.",
+          fu_book_my_call: "Đặt lịch cuộc gọi",
           something_went_wrong: "Đã xảy ra lỗi",
           error_desc: "Đã xảy ra lỗi khi xử lý đặt chỗ của bạn. Vui lòng tải lại trang.",
           refresh_page: "Tải lại trang",
@@ -1416,6 +1869,56 @@
           due_today: "Heute fällig",
           deposit_received_msg: "Anzahlung erhalten.",
           refund_note: "100% Rückerstattung bei Ablehnung nach Gesundheitsprüfung.",
+          // Deposit panel and follow-up pop-ups: draft wording until the client sends approved texts.
+          deposit_panel_title: "Sichern Sie sich Ihren Platz",
+          deposit_panel_retreat: "Retreat",
+          deposit_panel_dates: "Termin",
+          deposit_panel_total: "Gesamtpreis",
+          deposit_panel_balance: "Restbetrag, später zahlbar",
+          deposit_panel_today: "Anzahlung heute (30 %)",
+          pay_my_deposit: "Anzahlung leisten",
+          deposit_reassure_1: "Ihre Anzahlung ist Teil des Retreatpreises und keine zusätzliche Gebühr.",
+          deposit_reassure_2: "Zeigt unser Vorbereitungsgespräch, dass dieses Retreat für Ihre Gesundheit nicht geeignet ist, erstatten wir Ihre Anzahlung vollständig.",
+          know_more_title: "Möchten Sie zuerst mehr erfahren?",
+          know_more_text: "Wir verstehen, dass dies eine wichtige Entscheidung ist. Nehmen Sie sich Zeit und wählen Sie, was sich für Sie richtig anfühlt.",
+          read_policy: "Stornierungs- und Erstattungsbedingungen lesen",
+          book_discovery: "Kostenloses Kennenlerngespräch buchen",
+          discovery_note: "Das Kennenlerngespräch ist ein entspanntes Gespräch mit unserem Team, kostenlos und unverbindlich.",
+          opens_new_tab: "(öffnet in einem neuen Tab)",
+          fu_deposit_eyebrow: "Anzahlung erhalten",
+          fu_thank_you: "Vielen Dank, {{name}}",
+          fu_thank_you_plain: "Vielen Dank",
+          fu_received_text: "Wir haben Ihre Anzahlung von {{amount}} für {{retreat}}, {{dates}}, erhalten. Zwei kurze Schritte schließen Ihre Anmeldung ab.",
+          fu_step1_title: "Gesundheitsfragebogen ausfüllen",
+          fu_step1_text: "Ihre Antworten helfen uns, ein sicheres Retreat für Sie vorzubereiten. Am Ende stehen drei kurze Einverständniserklärungen und Ihre digitale Unterschrift.",
+          fu_step1_button: "Fragebogen starten",
+          fu_step1_done: "Ihr Gesundheitsfragebogen ist ausgefüllt und unterschrieben.",
+          fu_step2_title: "Vorbereitungsgespräch buchen",
+          fu_step2_text: "Wählen Sie einen Termin für ein Gespräch mit uns. Dieser Schritt wird freigeschaltet, sobald Ihr Fragebogen ausgefüllt ist.",
+          fu_step2_open: "Dies ist der letzte Schritt. Bitte wählen Sie einen passenden Termin.",
+          fu_step2_locked: "Nach Schritt 1 verfügbar",
+          fu_step2_button: "Vorbereitungsgespräch buchen",
+          fu_deadline_both: "Bitte erledigen Sie beide Schritte bis",
+          fu_deadline_generic: "Bitte erledigen Sie beide Schritte innerhalb von 24 Stunden.",
+          fu_sent_email: "Diese Informationen haben wir Ihnen auch per E-Mail geschickt.",
+          fu_other_guest: "{{name}} erhält eigene persönliche Links per E-Mail.",
+          fu_your_time: "Ihre Ortszeit",
+          fu_vietnam_time: "vietnamesische Zeit",
+          fu_at: "um",
+          fu_close: "Schließen",
+          fu_later_eyebrow: "Einen Moment",
+          fu_later_title: "Gerade kein guter Zeitpunkt? Kein Problem.",
+          fu_later_text: "Vielleicht ist jetzt nicht der beste Moment, um Ihre Anmeldung abzuschließen.",
+          fu_later_deadline: "Bitte füllen Sie Ihren Gesundheitsfragebogen aus und buchen Sie Ihr Vorbereitungsgespräch bis",
+          fu_later_small: "Beide Links finden Sie in der E-Mail, die wir Ihnen geschickt haben.",
+          fu_continue_now: "Jetzt fortfahren",
+          fu_do_it_later: "Später erledigen",
+          fu_later_call_eyebrow: "Fast geschafft",
+          fu_later_call_title: "Ihr Gespräch kann noch etwas warten",
+          fu_later_call_text: "Vielen Dank, Ihr Gesundheitsfragebogen ist ausgefüllt und unterschrieben. Nur Ihr Vorbereitungsgespräch ist noch offen.",
+          fu_book_call_by: "Bitte buchen Sie Ihr Gespräch bis",
+          fu_later_call_small: "Den Buchungslink finden Sie in Ihrer E-Mail.",
+          fu_book_my_call: "Gespräch buchen",
           something_went_wrong: "Fehler aufgetreten",
           error_desc: "Ein Fehler ist aufgetreten. Bitte Seite neu laden.",
           refresh_page: "Seite neu laden",
@@ -1538,6 +2041,21 @@
           en: "/healthcheck/",
           de: "/de/healthcheck/",
         };
+
+        // Deposit panel help links (Screen A). They open in a new tab, so the booking is kept.
+        const POLICY_URLS = {
+          en: "/booking-and-cancellation-term/",
+          vn: "/vi/dieu-khoan-dat-cho-va-huy-cho/",
+          de: "/de/buchungs-und-stornierungsbedingungen/",
+        };
+        const DISCOVERY_URLS = {
+          en: "/discovery-call/",
+          vn: "/vi/cuoc-goi-tham-khao/",
+          de: "/de/kennenlerngespraech/",
+        };
+        const FOLLOWUP_API = "/wp-json/retreats/v1/booking-progress/";
+        const FOLLOWUP_LOGO = "https://vietnamdetox.com/wp-content/uploads/2026/04/logo-primary-color-cutout_1@2x-768x506.webp";
+        const VIETNAM_TIME_ZONE = "Asia/Ho_Chi_Minh";
 
         const Icons = {
           Building: () => (
@@ -2297,6 +2815,202 @@
           };
         };
 
+        /* ---------------------------------------------------------------
+           Registration follow-up after a successful OnePay deposit
+           (client brief "Booking flow: pop-up windows and reminder emails", v1).
+           Pop-up 1 lists the two next steps with the 24-hour deadline; closing it opens
+           4A (4B once the questionnaire is done). Data: retreats/v1/booking-progress,
+           signed with the purchaser's link token that the OnePay callback adds.
+           --------------------------------------------------------------- */
+        const followupParts = (timestamp, timeZone, locale, options) => {
+          const parts = {};
+          new Intl.DateTimeFormat(locale, { timeZone, ...options })
+            .formatToParts(new Date(timestamp * 1000))
+            .forEach((part) => { parts[part.type] = part.value; });
+          return parts;
+        };
+
+        /** "Sunday, 13 December 2026 at 11:30 (Vietnam time)" in the page language. */
+        const formatFollowupTime = (timestamp, lang, t) => {
+          if (!timestamp) return "";
+          const locale = lang === "vn" ? "vi-VN" : lang === "de" ? "de-DE" : "en-GB";
+          const p = followupParts(timestamp, VIETNAM_TIME_ZONE, locale, {
+            weekday: "long", day: "numeric", month: lang === "vn" ? "2-digit" : "long", year: "numeric",
+            hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+          });
+          const time = `${p.hour}:${p.minute}`;
+          if (lang === "vn") return `${time}, ${p.weekday}, ${String(p.day).padStart(2, "0")}/${p.month}/${p.year} (${t("fu_vietnam_time")})`;
+          if (lang === "de") return `${p.weekday}, ${p.day}. ${p.month} ${p.year} ${t("fu_at")} ${time} Uhr (${t("fu_vietnam_time")})`;
+          return `${p.weekday}, ${p.day} ${p.month} ${p.year} ${t("fu_at")} ${time} (${t("fu_vietnam_time")})`;
+        };
+
+        /** The guest's own clock, only when it differs from Vietnam time. */
+        const formatFollowupLocalTime = (timestamp, lang) => {
+          if (!timestamp) return "";
+          try {
+            const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            const key = (z) => new Intl.DateTimeFormat("en-GB", {
+              timeZone: z, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+            }).format(new Date(timestamp * 1000));
+            if (!zone || key(zone) === key(VIETNAM_TIME_ZONE)) return "";
+            return new Intl.DateTimeFormat(lang === "vn" ? "vi-VN" : lang === "de" ? "de-DE" : "en-GB", {
+              timeZone: zone, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZoneName: "short",
+            }).format(new Date(timestamp * 1000));
+          } catch (error) {
+            return "";
+          }
+        };
+
+        const formatFollowupDates = (start, end, lang, fallback) => {
+          if (!start) return fallback || "";
+          try {
+            const locale = lang === "vn" ? "vi-VN" : lang === "de" ? "de-DE" : "en-GB";
+            const format = new Intl.DateTimeFormat(locale, { day: "numeric", month: lang === "vn" ? "numeric" : "long", year: "numeric", timeZone: "UTC" });
+            const startDate = new Date(`${start}T00:00:00Z`);
+            const endDate = end ? new Date(`${end}T00:00:00Z`) : null;
+            return endDate && typeof format.formatRange === "function" ? format.formatRange(startDate, endDate) : format.format(startDate);
+          } catch (error) {
+            return fallback || "";
+          }
+        };
+
+        const FollowupDeadline = ({ label, timestamp, lang, t }) => {
+          const vietnam = formatFollowupTime(timestamp, lang, t);
+          const local = formatFollowupLocalTime(timestamp, lang);
+          return (
+            <p className="vdx-fu-deadline">
+              {label}<br />
+              <b>{vietnam}</b>
+              {local && <span className="vdx-fu-local">{t("fu_your_time")}: {local}</span>}
+            </p>
+          );
+        };
+
+        const FollowupModal = ({ view, data, lang, onDismiss, onContinue, onLater }) => {
+          const t = (key) => TRANSLATIONS[lang]?.[key] || TRANSLATIONS.en[key] || key;
+          const dialogRef = useRef(null);
+          const dismissRef = useRef(onDismiss);
+          dismissRef.current = onDismiss;
+          const questionnaireDone = data.stage === "call";
+
+          useEffect(() => {
+            const previous = document.activeElement;
+            const root = document.documentElement;
+            root.classList.add("vdx-fu-open");
+            const first = dialogRef.current?.querySelector(".vdx-fu-btn:not([aria-disabled='true'])") || dialogRef.current?.querySelector(".vdx-fu-x");
+            first?.focus({ preventScroll: true });
+            const onKey = (event) => {
+              if (event.key === "Escape") {
+                event.preventDefault();
+                dismissRef.current();
+                return;
+              }
+              if (event.key !== "Tab" || !dialogRef.current) return;
+              const focusable = [...dialogRef.current.querySelectorAll("a[href], button:not([disabled])")];
+              if (!focusable.length) return;
+              const firstItem = focusable[0];
+              const lastItem = focusable[focusable.length - 1];
+              if (event.shiftKey && document.activeElement === firstItem) {
+                event.preventDefault();
+                lastItem.focus();
+              } else if (!event.shiftKey && document.activeElement === lastItem) {
+                event.preventDefault();
+                firstItem.focus();
+              }
+            };
+            document.addEventListener("keydown", onKey, true);
+            return () => {
+              document.removeEventListener("keydown", onKey, true);
+              root.classList.remove("vdx-fu-open");
+              if (previous && document.contains(previous)) previous.focus?.({ preventScroll: true });
+            };
+          }, [view]);
+
+          const deadline = data.deadline
+            ? <FollowupDeadline label={view === "later"
+                ? t(questionnaireDone ? "fu_book_call_by" : "fu_later_deadline")
+                : t(questionnaireDone ? "fu_book_call_by" : "fu_deadline_both")} timestamp={data.deadline} lang={lang} t={t} />
+            : <p className="vdx-fu-deadline">{t("fu_deadline_generic")}</p>;
+
+          const otherGuests = (data.guests || []).filter((guest) => !guest.is_you && guest.first_name);
+          const name = data.first_name || "";
+          const dates = formatFollowupDates(data.start_date, data.end_date, lang, data.retreat_dates);
+
+          const content = view === "steps" ? (
+            <>
+              <p className="vdx-fu-eyebrow">{t("fu_deposit_eyebrow")}</p>
+              <h2 className="vdx-fu-title" id="vdx-fu-title">{name ? t("fu_thank_you").replace("{{name}}", name) : t("fu_thank_you_plain")}</h2>
+              <p className="vdx-fu-text">
+                {t("fu_received_text")
+                  .replace("{{amount}}", formatVND(data.deposit_amount || 0, lang))
+                  .replace("{{retreat}}", data.retreat_name || "")
+                  .replace("{{dates}}", dates)}
+              </p>
+              <div className={`vdx-fu-step${questionnaireDone ? " is-done" : ""}`}>
+                <span className="vdx-fu-num" aria-hidden="true">{questionnaireDone ? "✓" : "1"}</span>
+                <div>
+                  <p className="vdx-fu-st">{t("fu_step1_title")}</p>
+                  {questionnaireDone ? (
+                    <p className="vdx-fu-sd vdx-fu-sd--last">{t("fu_step1_done")}</p>
+                  ) : (
+                    <>
+                      <p className="vdx-fu-sd">{t("fu_step1_text")}</p>
+                      <a className="vdx-fu-btn" href={data.questionnaire_url}>{t("fu_step1_button")}</a>
+                    </>
+                  )}
+                </div>
+              </div>
+              <div className={`vdx-fu-step${questionnaireDone ? "" : " is-locked"}`}>
+                <span className="vdx-fu-num" aria-hidden="true">2</span>
+                <div>
+                  <p className="vdx-fu-st">{t("fu_step2_title")}</p>
+                  <p className="vdx-fu-sd">{t(questionnaireDone ? "fu_step2_open" : "fu_step2_text")}</p>
+                  {questionnaireDone && data.call_url ? (
+                    <a className="vdx-fu-btn" href={data.call_url}>{t("fu_step2_button")}</a>
+                  ) : (
+                    <span className="vdx-fu-btn vdx-fu-btn--off" aria-disabled="true">{t("fu_step2_locked")}</span>
+                  )}
+                </div>
+              </div>
+              {deadline}
+              {otherGuests.map((guest) => (
+                <p key={guest.order} className="vdx-fu-small">{t("fu_other_guest").replace("{{name}}", guest.first_name)}</p>
+              ))}
+              <p className="vdx-fu-small">{t("fu_sent_email")}</p>
+            </>
+          ) : (
+            <>
+              <p className="vdx-fu-eyebrow">{t(questionnaireDone ? "fu_later_call_eyebrow" : "fu_later_eyebrow")}</p>
+              <h2 className="vdx-fu-title" id="vdx-fu-title">{t(questionnaireDone ? "fu_later_call_title" : "fu_later_title")}</h2>
+              <p className="vdx-fu-text">{t(questionnaireDone ? "fu_later_call_text" : "fu_later_text")}</p>
+              {deadline}
+              <p className="vdx-fu-small">{t(questionnaireDone ? "fu_later_call_small" : "fu_later_small")}</p>
+              <div className="vdx-fu-row">
+                {questionnaireDone && data.call_url ? (
+                  <a className="vdx-fu-btn" href={data.call_url}>{t("fu_book_my_call")}</a>
+                ) : (
+                  <button type="button" className="vdx-fu-btn" onClick={onContinue}>{t("fu_continue_now")}</button>
+                )}
+                <button type="button" className="vdx-fu-btn vdx-fu-btn--ghost" onClick={onLater}>{t("fu_do_it_later")}</button>
+              </div>
+            </>
+          );
+
+          return ReactDOM.createPortal(
+            <div className="vdx-fu-overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) onDismiss(); }}>
+              <div className="vdx-fu-modal" role="dialog" aria-modal="true" aria-labelledby="vdx-fu-title" ref={dialogRef}>
+                <div className="vdx-fu-band" aria-hidden="true"></div>
+                <button type="button" className="vdx-fu-x" aria-label={t("fu_close")} onClick={onDismiss}>&times;</button>
+                <div className="vdx-fu-body">
+                  <img className="vdx-fu-logo" src={FOLLOWUP_LOGO} alt="Vietnam Detox" width="120" height="79" />
+                  {content}
+                </div>
+              </div>
+            </div>,
+            document.body,
+          );
+        };
+
         const App = () => {
           const DEFAULT_RETREAT = RETREATS.find((retreat) =>
             (Array.isArray(retreat.dates) ? retreat.dates : []).some(isRetreatDateAvailable)
@@ -2811,6 +3525,85 @@
           const screeningsComplete = screeningStatus.guest1 === "complete" && 
                                      (selection.guests === 1 || screeningStatus.guest2 === "complete") &&
                                      (bookingStatus === "Payment received" || bookingStatus === "Deposit received");
+          // Pop-up 1 / 4A after a successful OnePay deposit. The callback adds cus_id + t.
+          const [followupRequest] = useState(() => {
+            const params = new URLSearchParams(window.location.search || "");
+            return {
+              paid: params.get("payment") === "success",
+              bookingId: params.get("booking_id") || "",
+              customerId: params.get("cus_id") || "",
+              token: params.get("t") || "",
+              amount: Number(params.get("amount")) / 100 || 0,
+            };
+          });
+          const [followupProgress, setFollowupProgress] = useState(null);
+          const [followupView, setFollowupView] = useState(null); // "steps" | "later" | null
+          const followupClosedKey = `vdx_fu_closed_${followupRequest.bookingId}`;
+          const followupApiLang = lang === "vn" ? "vi" : lang;
+
+          useEffect(() => {
+            if (!followupRequest.paid || !followupRequest.bookingId) return undefined;
+            let cancelled = false;
+            let closedBefore = false;
+            try {
+              closedBefore = sessionStorage.getItem(followupClosedKey) === "1";
+            } catch (error) {
+              closedBefore = false;
+            }
+            const load = async (first) => {
+              let data = null;
+              if (followupRequest.customerId && followupRequest.token) {
+                try {
+                  const response = await fetch(
+                    `${FOLLOWUP_API}${encodeURIComponent(followupRequest.bookingId)}?cus_id=${encodeURIComponent(followupRequest.customerId)}`
+                      + `&t=${encodeURIComponent(followupRequest.token)}&lang=${followupApiLang}`,
+                    { credentials: "same-origin", cache: "no-store" },
+                  );
+                  if (response.ok) data = await response.json();
+                } catch (error) {
+                  data = null;
+                }
+              }
+              if (cancelled) return;
+              if (data) {
+                setFollowupProgress(data);
+                if (first && !closedBefore && data.deposit_paid && data.stage !== "complete") setFollowupView("steps");
+              } else if (first && !closedBefore) {
+                // Older callback without a token: show the questionnaire step from this browser's booking.
+                setFollowupProgress({ fallback: true, stage: "questionnaire", deadline: 0, guests: [] });
+                setFollowupView("steps");
+              }
+            };
+            load(true);
+            // The questionnaire usually opens in this tab, but refresh when the guest comes back
+            // from another tab so step 2 unlocks.
+            const onVisible = () => { if (document.visibilityState === "visible") load(false); };
+            document.addEventListener("visibilitychange", onVisible);
+            return () => {
+              cancelled = true;
+              document.removeEventListener("visibilitychange", onVisible);
+            };
+          }, [followupRequest, followupApiLang]);
+
+          const followupData = followupProgress?.fallback ? {
+            ...followupProgress,
+            first_name: guestDetails.guest1.firstName || "",
+            retreat_name: selection.retreatName || "",
+            retreat_dates: selection.date || "",
+            deposit_amount: followupRequest.amount || pricing.deposit,
+            questionnaire_url: buildHealthCheckUrl(bookingMeta.bookingId, bookingMeta.customerIds?.[0], lang),
+            call_url: "",
+          } : followupProgress;
+
+          const closeFollowup = () => {
+            setFollowupView(null);
+            try {
+              sessionStorage.setItem(followupClosedKey, "1");
+            } catch (error) {
+              // Private mode: nothing to remember.
+            }
+          };
+
           const safetyAllAnswered = Object.values(safetyAnswers).every((value) => value === "yes" || value === "no");
           const safetyHasConcern = Object.values(safetyAnswers).some((value) => value === "yes");
           const safetyCleared = safetyAllAnswered && !safetyHasConcern;
@@ -4064,47 +4857,49 @@
                   </div>
                 </div>
 
-                <div id="payment-actions" className="bg-stone-50 rounded-3xl p-6">
-                  {paymentMethod === "stripe" ? (
-                    <div className="space-y-4">
-                      <p className="text-sm text-stone-600 leading-relaxed">
-                        {t("stripe_desc")}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={handlePayment}
-                        disabled={paymentSubmitting}
-                        className="w-full bg-emerald-800 text-white py-4 rounded-full font-bold text-lg hover:bg-emerald-900 transition flex items-center justify-center gap-2"
-                      >
-                        {paymentSubmitting ? t("processing_payment") : t("pay_securely_msg").replace("{{amount}}", formatVND(paymentDueNow, lang))}
-                      </button>
-                    </div>
-                  ) : paymentMethod === "bank_transfer" ? (
-                    <div className="space-y-4">
-                      <p className="text-sm text-stone-600 leading-relaxed">
-                        {t("bank_transfer_desc")}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={handlePayment}
-                        disabled={paymentSubmitting}
-                        className="w-full bg-emerald-800 text-white py-4 rounded-full font-bold text-lg hover:bg-emerald-900 transition flex items-center justify-center gap-2"
-                      >
-                        {paymentSubmitting ? t("processing_payment") : t("confirm_bank_transfer")} <Icons.ChevronRight />
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="space-y-4">
-                      <button
-                        type="button"
-                        onClick={handlePayment}
-                        disabled={paymentSubmitting}
-                        className="w-full bg-emerald-800 text-white py-4 rounded-full font-bold text-lg hover:bg-emerald-900 transition flex items-center justify-center gap-2"
-                      >
-                        {paymentSubmitting ? t("processing_payment") : t("pay_securely_msg").replace("{{amount}}", formatVND(paymentDueNow, lang))}
-                      </button>
-                    </div>
-                  )}
+                {/* Screen A (client brief, 12 Dec 2026): the deposit, with two help links beside it
+                    that open in a new tab so the booking is kept. Phones: price and pay first. */}
+                <div id="payment-actions" className="vdx-deposit-panel">
+                  <div className="vdx-deposit-price">
+                    <p className="vdx-deposit-title">{t("deposit_panel_title")}</p>
+                    <dl className="vdx-deposit-rows">
+                      <div><dt>{t("deposit_panel_retreat")}</dt><dd>{selection.retreatName}</dd></div>
+                      <div><dt>{t("deposit_panel_dates")}</dt><dd>{selection.date}</dd></div>
+                      <div><dt>{t("deposit_panel_total")}</dt><dd>{formatVND(pricing.total, lang)}</dd></div>
+                      <div><dt>{t("deposit_panel_balance")}</dt><dd>{formatVND(pricing.remaining, lang)}</dd></div>
+                      {paymentMethod === "stripe" && stripeFee > 0 && (
+                        <div><dt>{t("card_fee")}</dt><dd>{formatVND(stripeFee, lang)}</dd></div>
+                      )}
+                      <div className="vdx-deposit-today"><dt>{t("deposit_panel_today")}</dt><dd>{formatVND(paymentDueNow, lang)}</dd></div>
+                    </dl>
+                    {paymentMethod === "stripe" && <p className="text-sm text-stone-600 leading-relaxed mt-3">{t("stripe_desc")}</p>}
+                    {paymentMethod === "bank_transfer" && <p className="text-sm text-stone-600 leading-relaxed mt-3">{t("bank_transfer_desc")}</p>}
+                    <button
+                      type="button"
+                      onClick={handlePayment}
+                      disabled={paymentSubmitting}
+                      className="vdx-deposit-pay w-full bg-emerald-800 text-white py-4 rounded-full font-bold text-lg hover:bg-emerald-900 transition flex items-center justify-center gap-2"
+                    >
+                      {paymentSubmitting
+                        ? t("processing_payment")
+                        : paymentMethod === "bank_transfer" ? t("confirm_bank_transfer") : t("pay_my_deposit")}
+                    </button>
+                    <ul className="vdx-deposit-reassure">
+                      <li>{t("deposit_reassure_1")}</li>
+                      <li>{t("deposit_reassure_2")}</li>
+                    </ul>
+                  </div>
+                  <aside className="vdx-deposit-help" aria-labelledby="vdx-deposit-help-title">
+                    <p id="vdx-deposit-help-title" className="vdx-deposit-help-title">{t("know_more_title")}</p>
+                    <p className="vdx-deposit-help-text">{t("know_more_text")}</p>
+                    <a className="vdx-help-link vdx-action-button" href={POLICY_URLS[lang] || POLICY_URLS.en} target="_blank" rel="noopener">
+                      {t("read_policy")}<span className="sr-only"> {t("opens_new_tab")}</span>
+                    </a>
+                    <a className="vdx-help-link vdx-action-button" href={DISCOVERY_URLS[lang] || DISCOVERY_URLS.en} target="_blank" rel="noopener">
+                      {t("book_discovery")}<span className="sr-only"> {t("opens_new_tab")}</span>
+                    </a>
+                    <p className="vdx-deposit-help-note">{t("discovery_note")}</p>
+                  </aside>
                 </div>
               </div>
 
@@ -4508,6 +5303,16 @@
                 )}
               </main>
             </div>
+              {followupView && followupData && (followupData.questionnaire_url || followupData.stage === "call") && (
+                <FollowupModal
+                  view={followupView}
+                  data={followupData}
+                  lang={lang}
+                  onDismiss={followupView === "steps" ? () => setFollowupView("later") : closeFollowup}
+                  onContinue={() => setFollowupView("steps")}
+                  onLater={closeFollowup}
+                />
+              )}
               {galleryRoom && (
                 <div
                   className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center px-4"

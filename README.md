@@ -81,3 +81,24 @@ A `retreat_id` that is unknown or has no upcoming dates falls back to the full l
 Retreats without upcoming dates (including private retreats with only historical
 dates) are hidden from the booking list. The shared retreats API is unchanged so
 other pages can still display them.
+
+## Deposit panel and follow-up pop-ups
+
+Client brief "Booking flow: pop-up windows and reminder emails" (12 December 2026):
+
+- **Screen A**: the payment step's pay section is a deposit panel (retreat, dates, total,
+  balance, deposit today) with "Read our cancellation and refund policy" and "Book a free
+  discovery call" beside it. Both open in a new tab (`POLICY_URLS`, `DISCOVERY_URLS` per
+  language). Phones show the price and pay button first.
+- **Pop-up 1 / 4A**: after OnePay returns with `payment=success`, the app reads
+  `/wp-json/retreats/v1/booking-progress/<booking>?cus_id&t&lang` and shows the two next steps
+  with the 24-hour deadline (Vietnam time, plus the guest's own time when it differs). Step 2
+  unlocks when the questionnaire is complete (re-checked when the tab becomes visible).
+  Closing opens 4A ("Continue now" / "I will do it later"); once the questionnaire is done the
+  closing pop-up is the 4B variant. "I will do it later" is remembered for the session. The
+  modal is a portal on `<body>`, so the app's button overrides do not apply to it.
+- Without `cus_id`/`t` (older callback) the pop-up falls back to this browser's booking and
+  shows "within 24 hours" instead of a date.
+
+Sync with the Kendo plugin's `includes/booking/registration-followup.php` (endpoint, OnePay
+`cus_id`/`t` parameters). German and Vietnamese texts are drafts until the client sends them.
