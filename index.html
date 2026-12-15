@@ -1965,7 +1965,8 @@
 
         const { useState, useMemo, useEffect, useRef } = React;
 
-        const CURRENCY_RATE = 25400;
+        // Reference VND per USD from WordPress Settings / Exchange rates (window.VDX_EXCHANGE_RATES, kendocustom plugin).
+        const CURRENCY_RATE = Number(window.VDX_EXCHANGE_RATES?.rates?.USD) > 0 ? Number(window.VDX_EXCHANGE_RATES.rates.USD) : 25820;
         const STRIPE_FEE_RATE = 0.03;
         const STEPS = ["config", "details", "review", "health_check", "payment", "screening", "review_state", "confirmed"];
         const PRETTY_PATHS = false;

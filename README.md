@@ -43,6 +43,13 @@ The national trunk 0 is dropped, except for Italy, San Marino and the Vatican. B
 this, only the local number was sent and the selected code was lost. No API change is
 needed.
 
+## USD estimate
+
+The `~ $X USD` lines under the VND totals use `CURRENCY_RATE`: the USD rate from WordPress Settings →
+Exchange rates (`window.VDX_EXCHANGE_RATES.rates.USD`, printed by the kendocustom plugin and updated from
+Vietcombank every Monday). If that is missing, it falls back to 25,820 VND per USD. It was a fixed 25,400 before
+2026-12-15.
+
 ## URL preselection
 
 The app requests `/wp-json/retreats/v1/all?lang=…&context=booking`. This API
